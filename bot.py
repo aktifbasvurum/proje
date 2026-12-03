@@ -323,12 +323,7 @@ def main():
     toplam = len(hesaplar)
     print(f"[*] {toplam} adet hesap yuklendi.")
 
-    try:
-        t_gir = input("Kac thread calissin? (Varsayilan 3): ").strip()
-        thread_sayisi = max(1, int(t_gir)) if t_gir else 3
-    except Exception:
-        thread_sayisi = 3
-
+    thread_sayisi = 3
     print(f"[*] {thread_sayisi} thread ile gizli (headless) modda baslatiliyor...\n")
 
     # Onceki bot calismasindan askida kalan pencere varsa kapat
@@ -516,6 +511,8 @@ def main():
     with ThreadPoolExecutor(max_workers=thread_sayisi) as executor:
         for sira, (tc, sifre) in enumerate(hesaplar, 1):
             executor.submit(hesap_isle, sira, tc, sifre)
+            if sira < toplam:
+                time.sleep(5)
 
     print("\n[+] Tum hesaplar tamamlandi.")
     try:
